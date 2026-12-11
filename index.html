@@ -1,18 +1,219 @@
+<!-- Declares this is a modern HTML5 document so the browser renders it in standards mode -->
 <!DOCTYPE html>
 
+<!-- Root element of the page; lang="en-US" tells browsers and screen readers the language is US English -->
 <html lang="en-US">
 
+<!-- Metadata container: holds page settings, title, and styles (not directly visible on the page) -->
 <head>
+    <!-- Sets character encoding to UTF-8 so accents, emojis, and special symbols display properly -->
     <meta charset="UTF-8">
 
-    <title> Website teste</title>
+    <!-- Matches page width to the device screen and sets initial zoom to 100% for mobile responsiveness -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <!-- Text displayed in the browser tab or window title bar -->
+    <title>For My Coelhinha</title>
+
+    <!-- Opens an internal CSS block to style HTML elements on this page -->
+    <style>
+        /* Universal selector (*): targets every single HTML element on the page */
+        * {
+            /* Includes padding and borders inside an element's width/height instead of adding extra size */
+            box-sizing: border-box;
+            /* Removes default outer spacing added by browsers */
+            margin: 0;
+            /* Removes default inner spacing added by browsers */
+            padding: 0;
+        }
+
+        /* Styles the <body> element (the main visible page area) */
+        body {
+            /* Sets the font stack: tries Arial first, then Helvetica, then any sans-serif font */
+            font-family: Arial, Helvetica, sans-serif;
+            /* Sets a very soft pinkish-white page background */
+            background-color: #fff8fa;
+            /* Sets default text color to dark charcoal-plum for clear readability */
+            color: #2c2228;
+            /* Sets vertical spacing between lines of text to 1.5x the font size */
+            line-height: 1.5;
+            /* Adds 32px top/bottom and 16px left/right inner spacing around the body content */
+            padding: 32px 16px;
+            /* Enables Flexbox layout on the body */
+            display: flex;
+            /* Stacks direct children (header, banner, card) vertically from top to bottom */
+            flex-direction: column;
+            /* Centers direct children horizontally */
+            align-items: center;
+            /* Creates 32px of vertical space between each stacked section */
+            gap: 32px;
+        }
+
+        /* Styles the top heading container (<header class="hero-header">) */
+        .hero-header {
+            /* Centers all text inside the header */
+            text-align: center;
+            /* Prevents the header from stretching wider than 720px on large screens */
+            max-width: 720px;
+        }
+
+        /* Styles the <h1> inside .hero-header */
+        .hero-header h1 {
+            /* Sets font size to 2.2x the root font size (typically ~35px) */
+            font-size: 2.2rem;
+            /* Adds 8px of outer space below the <h1> */
+            margin-bottom: 8px;
+        }
+
+        /* Styles the photo banner container (<section class="photo-banner">) */
+        .photo-banner {
+            /* Uses Flexbox to place images side by side in a row */
+            display: flex;
+            /* Lets images wrap onto a new line if the screen is too narrow for all of them */
+            flex-wrap: wrap;
+            /* Centers images horizontally on each row */
+            justify-content: center;
+            /* Adds 16px spacing between images both horizontally and vertically */
+            gap: 16px;
+            /* Caps the maximum banner width at 960px */
+            max-width: 960px;
+            /* Allows the banner to take up 100% of available width up to max-width */
+            width: 100%;
+        }
+
+        /* Styles every <img> tag inside .photo-banner */
+        .photo-banner img {
+            /* Fixes image width to 260px */
+            width: 260px;
+            /* Fixes image height to 180px */
+            height: 180px;
+            /* Crops edges cleanly to fill 260x180 without stretching or squishing the photo */
+            object-fit: cover;
+            /* Rounds the four corners of each photo by 12px */
+            border-radius: 12px;
+            /* Adds a 2px solid light-pink border around each photo */
+            border: 2px solid #f2d5df;
+        }
+
+        /* Styles the proposal box (<main class="proposal-card">) */
+        .proposal-card {
+            /* Centers all text inside the card */
+            text-align: center;
+            /* Gives the card a pure white background to stand out from the page background */
+            background-color: #ffffff;
+            /* Adds a thin 1px light-pink border around the card */
+            border: 1px solid #f2d5df;
+            /* Rounds the card corners by 16px */
+            border-radius: 16px;
+            /* Adds 28px top/bottom and 24px left/right inner spacing inside the card */
+            padding: 28px 24px;
+            /* Caps card width at 520px */
+            max-width: 520px;
+            /* Lets the card shrink to fit smaller screens smoothly */
+            width: 100%;
+        }
+
+        /* Styles the <h2> question inside .proposal-card */
+        .proposal-card h2 {
+            /* Adds 20px of space below the question before the buttons */
+            margin-bottom: 20px;
+            /* Sets question font size to 1.5x the root font size (~24px) */
+            font-size: 1.5rem;
+        }
+
+        /* Styles the container holding both buttons (<div class="button-group">) */
+        .button-group {
+            /* Uses Flexbox to align the buttons */
+            display: flex;
+            /* Centers the buttons horizontally */
+            justify-content: center;
+            /* Adds 16px space between the buttons */
+            gap: 16px;
+            /* Allows buttons to stack on tiny screens if needed */
+            flex-wrap: wrap;
+        }
+
+        /* Base styles applied to all <button> elements */
+        button {
+            /* Adds 12px top/bottom and 24px left/right clickable inner padding */
+            padding: 12px 24px;
+            /* Sets button text size to 1x the root font size (~16px) */
+            font-size: 1rem;
+            /* Makes button text bold */
+            font-weight: bold;
+            /* Removes default browser 3D borders */
+            border: none;
+            /* Slightly rounds button corners by 8px */
+            border-radius: 8px;
+            /* Changes the mouse pointer to a hand icon when hovering over a button */
+            cursor: pointer;
+        }
+
+        /* Styles only the element with id="yes-btn" */
+        #yes-btn {
+            /* Sets a vibrant rose-red background color */
+            background-color: #e11d48;
+            /* Sets button text color to white */
+            color: #ffffff;
+        }
+
+        /* Styles only the element with id="no-btn" */
+        #no-btn {
+            /* Sets a neutral light-gray background color */
+            background-color: #e5e7eb;
+            /* Sets button text color to dark gray */
+            color: #374151;
+        }
+
+        /* Styles only the element with id="response-message" */
+        #response-message {
+            /* Adds 18px space above the message text */
+            margin-top: 18px;
+            /* Makes the response message bold */
+            font-weight: bold;
+            /* Reserves 24px of height even when empty so the card doesn't jump when text appears */
+            min-height: 24px;
+        }
+    </style>
 </head>
 
+<!-- Opens the visible content section of the webpage -->
 <body>
 
-    <h1> Hello, world!</h1>
+    <!-- Semantic header block for the page title and subtitle -->
+    <header class="hero-header">
+        <!-- Main page heading -->
+        <h1>Hello, world!</h1>
+        <!-- Subtitle paragraph beneath the main heading -->
+        <p>My first website, love you coelhinha</p>
+    </header>
 
-    <p> My first website, love you coelhinha</p>
+    <!-- Semantic section for the photo banner; aria-label describes the section for screen readers -->
+    <section class="photo-banner" aria-label="Memory banner">
+        <!-- First image: src is the file path, alt describes the image if it doesn't load -->
+        <img src="photo1.jpg" alt="Memory 1">
+        <!-- Second image -->
+        <img src="photo2.jpg" alt="Memory 2">
+        <!-- Third image -->
+        <img src="photo3.jpg" alt="Memory 3">
+    </section>
+
+    <!-- Main interactive content container styled as a card -->
+    <main class="proposal-card">
+        <!-- Secondary heading displaying the proposal question -->
+        <h2>Will you marry me?</h2>
+
+        <!-- Generic wrapper div used to align the two buttons side by side -->
+        <div class="button-group">
+            <!-- "Yes" button; id lets JavaScript find it, type="button" prevents form submission -->
+            <button id="yes-btn" type="button">Yes</button>
+            <!-- "No" button; id lets JavaScript find it, type="button" prevents form submission -->
+            <button id="no-btn" type="button">No</button>
+        </div>
+
+        <!-- Empty paragraph where JavaScript will insert a message; aria-live announces updates politely -->
+        <p id="response-message" aria-live="polite"></p>
+    </main>
+
 </body>
 </html>
